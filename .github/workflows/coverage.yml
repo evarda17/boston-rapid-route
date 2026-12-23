@@ -1,0 +1,30 @@
+name: Boston coverage report
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Response-time target in minutes"
+        default: "6"
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Cache Boston street network
+        uses: actions/cache@v4
+        with:
+          path: data/boston_drive.graphml
+          key: boston-drive-graph-v1
+      - name: Coverage report on the real Boston map
+        run: python -m scripts.coverage_report --minutes ${{ github.event.inputs.minutes }} | tee coverage.txt
+      - name: Routing speed on the real Boston map
+        run: python benchmark.py --boston | tee -a coverage.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.txt
