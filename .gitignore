@@ -5,3 +5,4 @@ __pycache__/
 data/*.graphml
 .pytest_cache/
 .DS_Store
+data/tomtom_usage.json
