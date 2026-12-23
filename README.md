@@ -17,7 +17,7 @@ Boston EMS aims to reach the most urgent (Priority 1) calls within **6 minutes**
 
 1. **Street network.** Boston's drivable streets come from OpenStreetMap (via OSMnx). Each street segment has a length, a road type and a normal travel time.
 2. **Traffic.** Each segment gets a congestion factor (1.0 = clear, 2.0 = twice as slow, closed = never used). It comes from one of:
-   - live speeds and closures from the TomTom Traffic API (free key), or
+   - live speeds from TomTom's traffic map tiles (free key), or
    - a typical weekday rush-hour pattern when there's no key.
 3. **Vehicle profile.** Ambulances can safely go a bit faster than normal traffic on main roads, and traffic partly clears for lights and sirens (`clearance`, 0 to 1). Fire engines are heavier and slower. A regular car is included for comparison.
 4. **Search.** A* finds the fastest route. Its straight-line time estimate never overestimates, so the result is the true fastest route under the current conditions.
@@ -40,7 +40,7 @@ Open http://localhost:8000, tap a start point and a destination, and compare amb
 
 To work offline on a small practice map: `RAPIDROUTE_PRACTICE=1 uvicorn rapidroute.api:app --reload`
 
-For live traffic, add a free key from developer.tomtom.com: `export TOMTOM_API_KEY=...`
+For live traffic, add a free key from my.tomtom.com: `export TOMTOM_API_KEY=...`
 
 ## Coverage report
 
@@ -49,6 +49,10 @@ python -m scripts.coverage_report --minutes 6
 ```
 
 Prints the share of Boston's intersections an ambulance can reach from the nearest EMS station within the target, at weekday midday and at rush hour, plus the single best spot for one extra unit.
+
+## Live traffic log
+
+Every hour, a GitHub workflow downloads TomTom's live traffic for Boston (about 30 map tiles), matches it to the street network and saves a per-street summary to the [`traffic-data`](../../tree/traffic-data) branch. After a few weeks this gives measured rush-hour slowdowns to replace the estimated ones. It uses about 22,000 tiles a month, well inside TomTom's free allowance, and a built-in counter stops it before the limit.
 
 ## API
 
@@ -104,6 +108,9 @@ tests/          unit and API tests
 - [ ] Fire stations from Analyze Boston (`python -m scripts.fetch_fire_stations`)
 - [ ] 6-minute coverage map by neighborhood, rush hour vs. off-peak
 - [ ] Compare predicted vs. reported response times where public data allows
+- [x] Live traffic from TomTom flow tiles, with a monthly usage limit
+- [x] Hourly traffic log (`traffic-data` branch)
+- [ ] Replace estimated rush-hour numbers with measured ones
 - [ ] Live incident layer (crashes, closures) on the map
 - [ ] Faster city-wide analysis (contraction hierarchies)
 

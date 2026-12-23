@@ -1,0 +1,41 @@
+name: Log Boston traffic
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour at :17 (about 720 runs, ~22,000 TomTom tiles a month)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: traffic-log
+  cancel-in-progress: false
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: traffic-data
+          path: traffic-data
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Cache Boston street network
+        uses: actions/cache@v4
+        with:
+          path: data/boston_drive.graphml
+          key: boston-drive-graph-v1
+      - name: Record live traffic
+        run: python -m scripts.log_traffic --out traffic-data
+        env:
+          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+      - name: Save to the traffic-data branch
+        working-directory: traffic-data
+        run: |
+          git config user.name "traffic-logger"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Traffic snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
