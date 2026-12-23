@@ -41,10 +41,10 @@ def _router(vehicle: str) -> Router:
     return routers[vehicle]
 
 
-def load_stations(path: Path = ROOT / "data" / "stations.csv") -> list[Station]:
+def load_stations(path: Path = ROOT / "data" / "stations.csv", router: Router | None = None) -> list[Station]:
     if not path.exists():
         return []
-    r = routers["ambulance"]
+    r = router or routers["ambulance"]
     out = []
     with path.open() as f:
         for row in csv.DictReader(f):

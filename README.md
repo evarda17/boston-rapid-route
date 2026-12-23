@@ -42,6 +42,14 @@ To work offline on a small practice map: `RAPIDROUTE_PRACTICE=1 uvicorn rapidrou
 
 For live traffic, add a free key from developer.tomtom.com: `export TOMTOM_API_KEY=...`
 
+## Coverage report
+
+```bash
+python -m scripts.coverage_report --minutes 6
+```
+
+Prints the share of Boston's intersections an ambulance can reach from the nearest EMS station within the target, at weekday midday and at rush hour, plus the single best spot for one extra unit.
+
 ## API
 
 | Endpoint | What it returns |
@@ -81,7 +89,8 @@ rapidroute/
   api.py        web API
   static/       map page (Leaflet)
 data/
-  stations.csv  station locations (to be filled from public city data)
+  stations.csv  Boston's 17 EMS stations (see data/SOURCES.md)
+scripts/        coverage report, fire station download
 benchmark.py    routing speed test
 tests/          unit and API tests
 ```
@@ -91,7 +100,8 @@ tests/          unit and API tests
 - [x] Fastest-route search with vehicle profiles and closures
 - [x] Rush-hour traffic pattern and TomTom live traffic adapter
 - [x] Dispatch ranking, coverage, best new posting site
-- [ ] Load Boston EMS and fire station locations from public city data
+- [x] Boston's 17 EMS stations from Boston.gov, geocoded (`data/stations.csv`)
+- [ ] Fire stations from Analyze Boston (`python -m scripts.fetch_fire_stations`)
 - [ ] 6-minute coverage map by neighborhood, rush hour vs. off-peak
 - [ ] Compare predicted vs. reported response times where public data allows
 - [ ] Live incident layer (crashes, closures) on the map

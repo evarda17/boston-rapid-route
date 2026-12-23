@@ -1,1 +1,18 @@
-name,lat,lon,source
+name,units,address,neighborhood,lat,lon,type
+EMS Station 1,A1 P1,109 Purchase St,Downtown,42.3550598,-71.0524251,ems
+EMS Station 2,A2 P2,364 Warren St,Roxbury,42.3189159,-71.0817984,ems
+EMS Station 3,A3,1165 Blue Hill Ave,Dorchester,42.2846826,-71.0916905,ems
+EMS Station P3,P3,2100 Dorchester Ave,Dorchester,42.2771394,-71.0652916,ems
+EMS Station 4,A4 A8,25 Harvard St,Downtown (Chinatown),42.3493224,-71.0610661,ems
+EMS Station 5,A5,201 Rivermoor St,West Roxbury,42.2788429,-71.1803676,ems
+EMS Station 6,A6,101 West Broadway,South Boston,42.3411632,-71.0549564,ems
+EMS Station 7,A7,200 Prescott St,East Boston,42.3752008,-71.0240887,ems
+EMS Station 10,A10,69 Theodore Glynn Way,South End,42.3301192,-71.0695427,ems
+EMS Station 11,A11,50 Gibson St,Dorchester,42.2980701,-71.0586042,ems
+EMS Station 12,A12 A19,249 River St,Mattapan,42.2733215,-71.0823150,ems
+EMS Station 13,A13,3347 Washington St,Jamaica Plain,42.3095830,-71.1045530,ems
+EMS Station 14,A14 A9,33 McDonald Ave,Allston/Brighton,42.3639232,-71.1343278,ems
+EMS Station 15,A15,512 Main St,Charlestown,42.3832059,-71.0719381,ems
+EMS Station 16,A16 P16,330 Brookline Ave,Fenway/Kenmore,42.3397910,-71.1051572,ems
+EMS Station 17,A17 P5,1153 Centre St,Jamaica Plain,42.3017598,-71.1288397,ems
+EMS Station 18,A18,58 Dana Ave,Hyde Park,42.2522520,-71.1230420,ems
