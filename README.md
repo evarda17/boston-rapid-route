@@ -52,7 +52,7 @@ Prints the share of Boston's intersections an ambulance can reach from the neare
 
 ## Live traffic log
 
-Every hour, a GitHub workflow downloads TomTom's live traffic for Boston (about 30 map tiles), matches it to the street network and saves a per-street summary to the [`traffic-data`](../../tree/traffic-data) branch. After a few weeks this gives measured rush-hour slowdowns to replace the estimated ones. It uses about 22,000 tiles a month, well inside TomTom's free allowance, and a built-in counter stops it before the limit.
+Once an hour, a GitHub workflow downloads TomTom's live traffic for Boston (about 30 map tiles), matches it to the street network and saves a per-street summary to the [`traffic-data`](../../tree/traffic-data) branch. After a few weeks this gives measured rush-hour slowdowns to replace the estimated ones. It uses about 22,000 tiles a month, well inside TomTom's free allowance, and a built-in counter stops it before the limit. GitHub often delays or skips scheduled runs, so the workflow tries four times an hour and keeps only the first snapshot.
 
 ## API
 
