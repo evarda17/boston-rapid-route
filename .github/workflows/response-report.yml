@@ -1,0 +1,28 @@
+name: Realistic response report
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Cache Boston street network
+        uses: actions/cache@v4
+        with:
+          path: data/boston_drive.graphml
+          key: boston-drive-graph-v1
+      - run: python -m scripts.response_report
+      - name: Save the map and numbers to this branch
+        run: |
+          git config user.name "report-runner"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Update response report"
+          git push

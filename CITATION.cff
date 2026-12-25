@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please credit it like this."
+title: "Rapid Route Boston: emergency response coverage analysis"
+type: software
+authors:
+  - family-names: Vardanyan
+    given-names: Eliza
+date-released: 2026-12-25
+url: "https://github.com/evarda17/boston-rapid-route"
