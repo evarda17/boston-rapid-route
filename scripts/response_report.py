@@ -17,12 +17,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import patheffects
 from matplotlib.collections import LineCollection
 
 from rapidroute import (AMBULANCE, ResponseModel, Router, Station, TimeOfDayTraffic, best_extra_ambulance,
                         load_boston, practice_grid, simulate, travel_matrix)
 
 ROOT = Path(__file__).resolve().parents[1]
+LABELS = {"Downtown": (42.3575, -71.0600), "East Boston": (42.3860, -71.0100), "Charlestown": (42.3790, -71.0610),
+          "South Boston": (42.3335, -71.0330), "Allston / Brighton": (42.3520, -71.1450), "Fenway": (42.3440, -71.0950),
+          "Roxbury": (42.3230, -71.0880), "Dorchester": (42.3010, -71.0680), "Jamaica Plain": (42.3110, -71.1150),
+          "Mattapan": (42.2770, -71.0930), "Roslindale": (42.2880, -71.1300), "West Roxbury": (42.2800, -71.1580),
+          "Hyde Park": (42.2560, -71.1200)}
 TIMES = {"midday": datetime(2027, 1, 6, 13), "rush_hour": datetime(2027, 1, 6, 17, 30)}
 
 
@@ -49,16 +55,19 @@ def summary(totals: np.ndarray, T: np.ndarray, target_s: float) -> dict:
     }
 
 
-def draw_map(router, stations, chance, target_min, path):
+def draw_map(router, stations, chance, target_min, path, labels=None):
     G = router.G
     xy = {n: (d["x"], d["y"]) for n, d in G.nodes(data=True)}
     pts = np.array(list(xy.values()))
-    fig, ax = plt.subplots(figsize=(8, 9), dpi=140)
+    fig, ax = plt.subplots(figsize=(9, 9), dpi=140)
     ax.add_collection(LineCollection([(xy[u], xy[v]) for u, v in G.edges()], colors="#d5d9e0", linewidths=0.35, zorder=1))
     sc = ax.scatter(pts[:, 0], pts[:, 1], c=chance * 100, cmap="RdYlBu", vmin=0, vmax=100,
                     s=4 if len(pts) > 3000 else 40, linewidths=0, zorder=2)
     ax.scatter([s.lon for s in stations], [s.lat for s in stations], marker="P", s=95, c="#14213d",
                edgecolors="white", linewidths=1, zorder=3, label="Ambulance station")
+    for name, (lat, lon) in (labels or {}).items():
+        ax.text(lon, lat, name, fontsize=9, weight="bold", ha="center", va="center", color="#111", zorder=4,
+                path_effects=[patheffects.withStroke(linewidth=3, foreground="white")])
     cb = fig.colorbar(sc, ax=ax, shrink=0.55, pad=0.02)
     cb.set_label(f"Chance (%) that help arrives within {target_min:g} minutes of the call")
     ax.set_title(f"Who can count on an ambulance within {target_min:g} minutes?\n"
@@ -112,7 +121,8 @@ def main():
     report["best_spot_for_one_more"] = {"lat": round(d["y"], 5), "lon": round(d["x"], 5), "streets": names,
                                         "gain_in_average_chance": round(gain, 4)}
     chance = (totals <= target).mean(axis=0)
-    draw_map(r, stations, chance, a.minutes, out / "coverage_map.png")
+    draw_map(r, stations, chance, a.minutes, out / "coverage_map.png",
+             None if a.practice else LABELS)
     (out / "response_report.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report, indent=1))
 
