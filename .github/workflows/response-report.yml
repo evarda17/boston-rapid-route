@@ -1,0 +1,27 @@
+name: Realistic response report
+on:
+  workflow_dispatch:
+  push:
+    branches: ["draft/**"]
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Cache Boston street network
+        uses: actions/cache@v4
+        with:
+          path: data/boston_drive.graphml
+          key: boston-drive-graph-v1
+      - run: python -m scripts.response_report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: response-report
+          path: docs/
