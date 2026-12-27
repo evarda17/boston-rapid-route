@@ -164,11 +164,13 @@ def draw_gap_map(router, stations, polys, rows, path, best=None):
 
 
 def table_md(rows, summary) -> str:
-    out = ["| Area | Calls 2024 | Calls per 1,000 residents | Ambulances based here | Chance within 8 min | "
-           "Likely late calls a year | Share of city's late calls |", "|---|---:|---:|---:|---:|---:|---:|"]
+    out = ["| Area | Calls 2024 | Calls per 1,000 residents | Ambulances based here | Calls per ambulance based here | "
+           "Chance within 8 min | Same, if every ambulance were 50% busy | Likely late calls a year | Share of city's late calls |",
+           "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
         out.append(f"| {r['area']} | {r['calls_2024']:,} | {r['calls_per_1000_residents']} | {r['ambulances_based_here']} | "
-                   f"{r['chance_within_8_min']:.0%} | {r['likely_late_calls_a_year']:,} | {r['share_of_city_late_calls']:.0%} |")
+                   f"{r['calls_per_ambulance_based_here'] if r['calls_per_ambulance_based_here'] else 'none'} | "
+                   f"{r['chance_within_8_min']:.0%} | {r.get('chance_within_8_min_if_same_busy', 0):.0%} | {r['likely_late_calls_a_year']:,} | {r['share_of_city_late_calls']:.0%} |")
     out.append(f"\nCitywide: {summary['likely_late_calls_a_year']:,} of {summary['calls']:,} calls a year likely wait "
                f"more than 8 minutes ({summary['chance_within_8_min_call_weighted']:.0%} on time, weighted by calls).")
     return "\n".join(out) + "\n"
@@ -215,6 +217,12 @@ def main():
 
     totals, delay, c8, c6 = results["busy_by_workload"]
     rows = area_table(areas, calls, population, amb_in_area, c8, c6, weights, first, busy)
+    _, _, u8, u6 = results["same_busy_everywhere"]
+    flat = {x["area"]: x for x in area_table(areas, calls, population, amb_in_area, u8, u6, weights, first,
+                                             np.full(len(units), AVERAGE_BUSY))}
+    for x in rows:
+        x["chance_within_8_min_if_same_busy"] = flat[x["area"]]["chance_within_8_min"]
+        x["likely_late_calls_if_same_busy"] = flat[x["area"]]["likely_late_calls_a_year"]
     node, gain = best_spot_by_calls(r, totals, delay, nodes, weights, 480)
     bd = r.G.nodes[node]
     best_area = areas[nodes.index(node)]
