@@ -23,8 +23,11 @@ jobs:
           key: boston-drive-graph-v1
       - name: Download neighborhood boundaries (City of Boston, PDDL)
         run: |
-          curl -sSL --fail -o data/neighborhoods.geojson \
-            "https://gis.bostonplans.org/hosting/rest/services/Hosted/Neighborhoods_CT20/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+          base="https://gis.bostonplans.org/hosting/rest/services/Hosted/Neighborhoods_CT20/FeatureServer"
+          curl -sSL --fail "$base?f=json" -o /tmp/svc.json
+          python -c "import json; d=json.load(open('/tmp/svc.json')); print('layers:', [(l['id'], l['name']) for l in d.get('layers', [])])"
+          layer=$(python -c "import json; print(json.load(open('/tmp/svc.json'))['layers'][0]['id'])")
+          curl -sSL --fail -o data/neighborhoods.geojson "$base/$layer/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
           python -c "import json; g=json.load(open('data/neighborhoods.geojson')); print(len(g['features']), 'areas;', list(g['features'][0]['properties']))"
       - run: python -m scripts.gap_report
       - name: Save the gap report
