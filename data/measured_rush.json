@@ -1,0 +1,163 @@
+{
+ "source": "MBTA Bus Arrival Departure Times 2026, MassDOT open data portal (CC0)",
+ "method": "weekday bus travel time between consecutive timepoints, by hour, divided by the same stretch's quiet-hour time (5-6 am, 9-11 pm); median over stretches",
+ "quiet_hours": [
+  5,
+  6,
+  21,
+  22
+ ],
+ "stretches_compared": 1801,
+ "bus_trips_used": 4296431,
+ "hours": {
+  "0": {
+   "median": 0.84,
+   "p25": 0.774,
+   "p75": 0.913,
+   "stretches": 942
+  },
+  "1": {
+   "median": 0.783,
+   "p25": 0.715,
+   "p75": 0.858,
+   "stretches": 650
+  },
+  "2": {
+   "median": 0.751,
+   "p25": 0.654,
+   "p75": 0.845,
+   "stretches": 145
+  },
+  "3": {
+   "median": 0.617,
+   "p25": 0.571,
+   "p75": 0.671,
+   "stretches": 12
+  },
+  "4": {
+   "median": 0.844,
+   "p25": 0.722,
+   "p75": 0.941,
+   "stretches": 266
+  },
+  "5": {
+   "median": 0.919,
+   "p25": 0.84,
+   "p75": 0.995,
+   "stretches": 1213
+  },
+  "6": {
+   "median": 1.008,
+   "p25": 1.0,
+   "p75": 1.123,
+   "stretches": 1676
+  },
+  "7": {
+   "median": 1.258,
+   "p25": 1.129,
+   "p75": 1.438,
+   "stretches": 1612
+  },
+  "8": {
+   "median": 1.274,
+   "p25": 1.139,
+   "p75": 1.442,
+   "stretches": 1577
+  },
+  "9": {
+   "median": 1.195,
+   "p25": 1.078,
+   "p75": 1.328,
+   "stretches": 1559
+  },
+  "10": {
+   "median": 1.182,
+   "p25": 1.079,
+   "p75": 1.293,
+   "stretches": 1473
+  },
+  "11": {
+   "median": 1.206,
+   "p25": 1.074,
+   "p75": 1.322,
+   "stretches": 1452
+  },
+  "12": {
+   "median": 1.244,
+   "p25": 1.116,
+   "p75": 1.37,
+   "stretches": 1443
+  },
+  "13": {
+   "median": 1.265,
+   "p25": 1.148,
+   "p75": 1.393,
+   "stretches": 1442
+  },
+  "14": {
+   "median": 1.382,
+   "p25": 1.226,
+   "p75": 1.539,
+   "stretches": 1477
+  },
+  "15": {
+   "median": 1.44,
+   "p25": 1.275,
+   "p75": 1.637,
+   "stretches": 1520
+  },
+  "16": {
+   "median": 1.457,
+   "p25": 1.291,
+   "p75": 1.667,
+   "stretches": 1526
+  },
+  "17": {
+   "median": 1.458,
+   "p25": 1.276,
+   "p75": 1.658,
+   "stretches": 1536
+  },
+  "18": {
+   "median": 1.305,
+   "p25": 1.155,
+   "p75": 1.434,
+   "stretches": 1554
+  },
+  "19": {
+   "median": 1.162,
+   "p25": 1.063,
+   "p75": 1.261,
+   "stretches": 1496
+  },
+  "20": {
+   "median": 1.079,
+   "p25": 1.012,
+   "p75": 1.15,
+   "stretches": 1319
+  },
+  "21": {
+   "median": 1.025,
+   "p25": 0.998,
+   "p75": 1.082,
+   "stretches": 1231
+  },
+  "22": {
+   "median": 0.987,
+   "p25": 0.944,
+   "p75": 1.023,
+   "stretches": 1175
+  },
+  "23": {
+   "median": 0.929,
+   "p25": 0.867,
+   "p75": 0.984,
+   "stretches": 1041
+  }
+ },
+ "months": [
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ]
+}
