@@ -48,6 +48,22 @@ If one more ambulance could be added, the model puts it **near the West Roxbury 
 
 It also points to a second option: getting crews back in service sooner could help as much as adding stations.
 
+## Where the gap is
+
+Drive time is only half the story, so I added real demand: Boston EMS's 2024 call counts for each of its 12 areas, and 2020 population. Each station gets the calls it would be first in line for, and ambulances at busier stations are busier.
+
+![Map of Boston's 12 EMS areas colored by calls a year likely to wait more than 8 minutes. East Boston is darkest, then Dorchester.](docs/gap_map.png)
+
+- **East Boston is the biggest gap.** About 9,750 calls a year rest on one ambulance based there, and help from elsewhere has to cross the harbor. It has about 7% of the city's calls but about 30% of the likely late ones. It is last whether busyness follows workload (23% on time) or is the same everywhere (51%).
+- **Dorchester has the most late calls in volume.** It's the second-busiest area, with about 9,900 calls per ambulance based there. Its result depends on how busy those crews are: 82% on time if workload counts, 92% if not.
+- **Hyde Park is short on distance, not crews.** 57% on time either way: its corners are simply far from most stations.
+- **Calls per resident vary by more than 3 times.** Roxbury has about 320 calls per 1,000 residents, Allston/Brighton about 95. Boston Central's count is high because commuters and visitors call too.
+- **Where one more ambulance helps most changes once calls count.** Weighting by calls, the best spot moves from the West Roxbury/Hyde Park line to **East Boston, near Bennington Street**, preventing an estimated 3,600 late calls a year.
+
+Full table: [docs/gap_table.md](docs/gap_table.md). Numbers: [docs/gap_report.json](docs/gap_report.json).
+
+**Limits of this part.** Boston EMS moves ambulances around during the day to cover gaps; the model keeps each one at its home station, so it overstates gaps where a single crew is stretched. Calls are spread evenly within each area, because Boston EMS publishes only area totals. Which neighborhoods make up each area is my assumption. Some East Boston calls may be at Logan Airport, where Massport also responds. boston.gov lists 24 ambulances at stations; Boston EMS reports peak staffing of 21.
+
 ## How far to trust this
 
 These are **model estimates, not official Boston EMS results**.
@@ -66,12 +82,13 @@ These are **model estimates, not official Boston EMS results**.
 - [x] All 17 Boston ambulance stations
 - [x] Realistic response times and the coverage map
 - [x] Rush-hour traffic measured from MBTA bus trips (Sep to Nov 2026)
+- [x] Where the gap is, using Boston EMS's 2024 calls by area
 
 **Next**
 - [ ] Highway travel times from MassDOT
 - [ ] Fire stations, whose crews also respond to medical emergencies
 - [ ] Live crashes and road closures on the map
-- [ ] Results by neighborhood, weighted by where calls really happen
+- [ ] Call-level data (time, place, priority) to replace area totals
 
 ## For technical readers
 
@@ -85,4 +102,4 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 ## Data credits
 
-Rush-hour traffic is measured from *MBTA Bus Arrival Departure Times 2026*, published by MassDOT on its open data portal (CC0). Street network from OpenStreetMap contributors (ODbL).
+Calls by area: Boston EMS 2024 Vital Statistics. Population: BPDA, 2020 Census. Neighborhood boundaries: City of Boston (PDDL). Rush-hour traffic is measured from *MBTA Bus Arrival Departure Times 2026*, published by MassDOT on its open data portal (CC0). Street network from OpenStreetMap contributors (ODbL).
