@@ -44,9 +44,24 @@ class ManualTraffic(TrafficProvider):
         return self.factors
 
 
-# Rough weekday multipliers by hour for busy roads. Replace with measured
-# values once live data has been logged for a few weeks.
-RUSH = {7: 1.5, 8: 1.8, 9: 1.4, 16: 1.5, 17: 1.9, 18: 1.6}
+# Weekday slowdown by hour on busy roads. Measured from MBTA bus trips when
+# data/measured_rush.json exists (python -m scripts.measure_bus_rush); otherwise
+# these rough estimates are used.
+ESTIMATED_RUSH = {7: 1.5, 8: 1.8, 9: 1.4, 16: 1.5, 17: 1.9, 18: 1.6}
+MEASURED_FILE = Path(__file__).resolve().parents[1] / "data" / "measured_rush.json"
+
+
+def load_rush(path: Path = MEASURED_FILE) -> tuple[dict[int, float], str]:
+    """Hourly slowdown factors and where they came from ("measured" or "estimated")."""
+    try:
+        hours = json.loads(Path(path).read_text())["hours"]
+        rush = {int(h): max(1.0, float(v["median"])) for h, v in hours.items()}
+        return {h: f for h, f in rush.items() if f > 1.0}, "measured"
+    except (OSError, KeyError, ValueError, TypeError):
+        return dict(ESTIMATED_RUSH), "estimated"
+
+
+RUSH, RUSH_SOURCE = load_rush()
 BUSY_CLASSES = {"motorway", "trunk", "primary", "secondary"}
 
 

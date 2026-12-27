@@ -1,0 +1,43 @@
+name: Measure rush hour from MBTA buses
+# Downloads MassDOT's open "MBTA Bus Arrival Departure Times 2026" file (CC0), measures how much
+# slower buses are at each weekday hour than in quiet hours, saves only those summary numbers,
+# and reruns the response report with them.
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months to use"
+        default: "2026-09 2026-10 2026-11"
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Download the 2026 bus file from the MassDOT open data portal
+        run: |
+          curl -sSL --fail -o /tmp/bus2026.zip "https://www.arcgis.com/sharing/rest/content/items/9d8a8cad277545c984c1b25ed10b7d3c/data"
+          ls -lh /tmp/bus2026.zip
+          unzip -l /tmp/bus2026.zip | head -40
+      - name: Measure rush hour
+        run: python -m scripts.measure_bus_rush /tmp/bus2026.zip --months ${{ github.event.inputs.months }}
+      - name: Cache Boston street network
+        uses: actions/cache@v4
+        with:
+          path: data/boston_drive.graphml
+          key: boston-drive-graph-v1
+      - name: Rerun the response report with the measured rush hour
+        run: python -m scripts.response_report
+      - name: Save the summary numbers and the updated report
+        run: |
+          git config user.name "report-runner"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/measured_rush.json docs
+          git diff --cached --quiet || git commit -m "Measured rush hour from MBTA buses; rerun response report"
+          git push

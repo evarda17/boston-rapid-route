@@ -20,6 +20,7 @@ import numpy as np
 from matplotlib import patheffects
 from matplotlib.collections import LineCollection
 
+from rapidroute.traffic import RUSH_SOURCE
 from rapidroute import (AMBULANCE, ResponseModel, Router, Station, TimeOfDayTraffic, best_extra_ambulance,
                         load_boston, practice_grid, simulate, travel_matrix)
 
@@ -71,7 +72,7 @@ def draw_map(router, stations, chance, target_min, path, labels=None):
     cb = fig.colorbar(sc, ax=ax, shrink=0.55, pad=0.02)
     cb.set_label(f"Chance (%) that help arrives within {target_min:g} minutes of the call")
     ax.set_title(f"Who can count on an ambulance within {target_min:g} minutes?\n"
-                 "Weekday rush hour, estimated traffic. Blue = very likely, red = unlikely.",
+                 f"Weekday rush hour, {RUSH_SOURCE} traffic. Blue = very likely, red = unlikely.",
                  loc="left", fontsize=12)
     ax.legend(loc="lower right", frameon=False)
     ax.set_aspect(1 / np.cos(np.radians(pts[:, 1].mean())))
@@ -98,7 +99,7 @@ def main():
     model = ResponseModel()
     report = {"stations": len(stations), "ambulances": sum(units), "intersections": r.G.number_of_nodes(),
               "assumptions": {"call_handling_s": model.call_handling_s, "turnout_s": model.turnout_s,
-                              "busy_chance": model.busy_prob, "traffic": "estimated weekday pattern, not measured"}}
+                              "busy_chance": model.busy_prob, "traffic": ("measured from MBTA bus trips (MassDOT open data, CC0)" if RUSH_SOURCE == "measured" else "estimated weekday pattern, not measured")}}
     for label, when in TIMES.items():
         r.refresh(when)
         nodes, T = travel_matrix(r, stations)
