@@ -109,7 +109,7 @@ def assign_areas(router, boundaries: Path, hood_to_area: dict[str, str]) -> list
 
     g = gpd.read_file(boundaries).to_crs(4326)
     names = {k.lower(): k for k in hood_to_area}
-    col = max((c for c in g.columns if c != "geometry" and g[c].dtype == object),
+    col = max((c for c in g.columns if c != "geometry"),
               key=lambda c: g[c].astype(str).str.lower().isin(names).sum())
     g["area"] = g[col].astype(str).str.lower().map(lambda v: hood_to_area.get(names.get(v, ""), None))
     unmatched = sorted(set(g.loc[g["area"].isna(), col].astype(str)))
