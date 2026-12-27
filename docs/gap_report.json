@@ -1,0 +1,339 @@
+{
+ "question": "Where do the calls that likely wait more than 8 minutes come from, at weekday rush hour?",
+ "calls_counted": 139549,
+ "summary": {
+  "calls": 139549,
+  "chance_within_8_min_call_weighted": 0.828,
+  "chance_within_6_min_call_weighted": 0.507,
+  "chance_within_8_min_every_corner_equal": 0.804,
+  "likely_late_calls_a_year": 23983,
+  "if_busy_were_the_same_everywhere": {
+   "chance_within_8_min_call_weighted": 0.867,
+   "likely_late_calls_a_year": 18599
+  }
+ },
+ "stations": [
+  {
+   "name": "EMS Station 11",
+   "area": "Dorchester",
+   "ambulances": 1,
+   "calls_first_in_line": 12530,
+   "calls_per_ambulance": 12530,
+   "busy_chance": 0.85
+  },
+  {
+   "name": "EMS Station 10",
+   "area": "Roxbury",
+   "ambulances": 1,
+   "calls_first_in_line": 12014,
+   "calls_per_ambulance": 12014,
+   "busy_chance": 0.85
+  },
+  {
+   "name": "EMS Station 7",
+   "area": "East Boston",
+   "ambulances": 1,
+   "calls_first_in_line": 9769,
+   "calls_per_ambulance": 9769,
+   "busy_chance": 0.84
+  },
+  {
+   "name": "EMS Station 3",
+   "area": "Dorchester",
+   "ambulances": 1,
+   "calls_first_in_line": 9275,
+   "calls_per_ambulance": 9275,
+   "busy_chance": 0.8
+  },
+  {
+   "name": "EMS Station 13",
+   "area": "Jamaica Plain",
+   "ambulances": 1,
+   "calls_first_in_line": 8543,
+   "calls_per_ambulance": 8543,
+   "busy_chance": 0.73
+  },
+  {
+   "name": "EMS Station 1",
+   "area": "Boston Central",
+   "ambulances": 2,
+   "calls_first_in_line": 14257,
+   "calls_per_ambulance": 7129,
+   "busy_chance": 0.61
+  },
+  {
+   "name": "EMS Station 2",
+   "area": "Roxbury",
+   "ambulances": 2,
+   "calls_first_in_line": 13480,
+   "calls_per_ambulance": 6740,
+   "busy_chance": 0.58
+  },
+  {
+   "name": "EMS Station P3",
+   "area": "Dorchester",
+   "ambulances": 1,
+   "calls_first_in_line": 6171,
+   "calls_per_ambulance": 6171,
+   "busy_chance": 0.53
+  },
+  {
+   "name": "EMS Station 6",
+   "area": "South Boston",
+   "ambulances": 1,
+   "calls_first_in_line": 6156,
+   "calls_per_ambulance": 6156,
+   "busy_chance": 0.53
+  },
+  {
+   "name": "EMS Station 18",
+   "area": "Hyde Park",
+   "ambulances": 1,
+   "calls_first_in_line": 5849,
+   "calls_per_ambulance": 5849,
+   "busy_chance": 0.5
+  },
+  {
+   "name": "EMS Station 16",
+   "area": "Boston Central",
+   "ambulances": 2,
+   "calls_first_in_line": 11548,
+   "calls_per_ambulance": 5774,
+   "busy_chance": 0.5
+  },
+  {
+   "name": "EMS Station 4",
+   "area": "Boston Central",
+   "ambulances": 2,
+   "calls_first_in_line": 11408,
+   "calls_per_ambulance": 5704,
+   "busy_chance": 0.49
+  },
+  {
+   "name": "EMS Station 14",
+   "area": "Allston/Brighton",
+   "ambulances": 2,
+   "calls_first_in_line": 8255,
+   "calls_per_ambulance": 4127,
+   "busy_chance": 0.35
+  },
+  {
+   "name": "EMS Station 5",
+   "area": "West Roxbury",
+   "ambulances": 1,
+   "calls_first_in_line": 2348,
+   "calls_per_ambulance": 2348,
+   "busy_chance": 0.2
+  },
+  {
+   "name": "EMS Station 17",
+   "area": "West Roxbury",
+   "ambulances": 2,
+   "calls_first_in_line": 4471,
+   "calls_per_ambulance": 2236,
+   "busy_chance": 0.19
+  },
+  {
+   "name": "EMS Station 15",
+   "area": "Charlestown",
+   "ambulances": 1,
+   "calls_first_in_line": 2187,
+   "calls_per_ambulance": 2187,
+   "busy_chance": 0.19
+  },
+  {
+   "name": "EMS Station 12",
+   "area": "Mattapan",
+   "ambulances": 2,
+   "calls_first_in_line": 1289,
+   "calls_per_ambulance": 644,
+   "busy_chance": 0.15
+  }
+ ],
+ "areas": [
+  {
+   "area": "Boston Central",
+   "calls_2024": 34051,
+   "population_2020": 139230,
+   "calls_per_1000_residents": 245,
+   "ambulances_based_here": 6,
+   "calls_per_ambulance_based_here": 5675,
+   "busy_chance_of_first_station": 0.56,
+   "chance_within_8_min": 0.95,
+   "chance_within_6_min": 0.72,
+   "likely_late_calls_a_year": 1687,
+   "share_of_city_late_calls": 0.07,
+   "late_calls_per_1000_residents": 12.1
+  },
+  {
+   "area": "Dorchester",
+   "calls_2024": 29602,
+   "population_2020": 122191,
+   "calls_per_1000_residents": 242,
+   "ambulances_based_here": 3,
+   "calls_per_ambulance_based_here": 9867,
+   "busy_chance_of_first_station": 0.76,
+   "chance_within_8_min": 0.824,
+   "chance_within_6_min": 0.389,
+   "likely_late_calls_a_year": 5201,
+   "share_of_city_late_calls": 0.217,
+   "late_calls_per_1000_residents": 42.6
+  },
+  {
+   "area": "Roxbury",
+   "calls_2024": 23227,
+   "population_2020": 72791,
+   "calls_per_1000_residents": 319,
+   "ambulances_based_here": 3,
+   "calls_per_ambulance_based_here": 7742,
+   "busy_chance_of_first_station": 0.64,
+   "chance_within_8_min": 0.914,
+   "chance_within_6_min": 0.664,
+   "likely_late_calls_a_year": 1994,
+   "share_of_city_late_calls": 0.083,
+   "late_calls_per_1000_residents": 27.4
+  },
+  {
+   "area": "East Boston",
+   "calls_2024": 9750,
+   "population_2020": 43066,
+   "calls_per_1000_residents": 226,
+   "ambulances_based_here": 1,
+   "calls_per_ambulance_based_here": 9750,
+   "busy_chance_of_first_station": 0.84,
+   "chance_within_8_min": 0.234,
+   "chance_within_6_min": 0.095,
+   "likely_late_calls_a_year": 7472,
+   "share_of_city_late_calls": 0.312,
+   "late_calls_per_1000_residents": 173.5
+  },
+  {
+   "area": "Allston/Brighton",
+   "calls_2024": 7274,
+   "population_2020": 76951,
+   "calls_per_1000_residents": 95,
+   "ambulances_based_here": 2,
+   "calls_per_ambulance_based_here": 3637,
+   "busy_chance_of_first_station": 0.36,
+   "chance_within_8_min": 0.745,
+   "chance_within_6_min": 0.395,
+   "likely_late_calls_a_year": 1852,
+   "share_of_city_late_calls": 0.077,
+   "late_calls_per_1000_residents": 24.1
+  },
+  {
+   "area": "Jamaica Plain",
+   "calls_2024": 7233,
+   "population_2020": 41012,
+   "calls_per_1000_residents": 176,
+   "ambulances_based_here": 1,
+   "calls_per_ambulance_based_here": 7233,
+   "busy_chance_of_first_station": 0.67,
+   "chance_within_8_min": 0.931,
+   "chance_within_6_min": 0.425,
+   "likely_late_calls_a_year": 502,
+   "share_of_city_late_calls": 0.021,
+   "late_calls_per_1000_residents": 12.2
+  },
+  {
+   "area": "South Boston",
+   "calls_2024": 7115,
+   "population_2020": 43496,
+   "calls_per_1000_residents": 164,
+   "ambulances_based_here": 1,
+   "calls_per_ambulance_based_here": 7115,
+   "busy_chance_of_first_station": 0.57,
+   "chance_within_8_min": 0.894,
+   "chance_within_6_min": 0.526,
+   "likely_late_calls_a_year": 756,
+   "share_of_city_late_calls": 0.032,
+   "late_calls_per_1000_residents": 17.4
+  },
+  {
+   "area": "Mattapan",
+   "calls_2024": 5828,
+   "population_2020": 23834,
+   "calls_per_1000_residents": 245,
+   "ambulances_based_here": 2,
+   "calls_per_ambulance_based_here": 2914,
+   "busy_chance_of_first_station": 0.62,
+   "chance_within_8_min": 0.945,
+   "chance_within_6_min": 0.579,
+   "likely_late_calls_a_year": 318,
+   "share_of_city_late_calls": 0.013,
+   "late_calls_per_1000_residents": 13.4
+  },
+  {
+   "area": "Hyde Park",
+   "calls_2024": 5462,
+   "population_2020": 33009,
+   "calls_per_1000_residents": 165,
+   "ambulances_based_here": 1,
+   "calls_per_ambulance_based_here": 5462,
+   "busy_chance_of_first_station": 0.51,
+   "chance_within_8_min": 0.57,
+   "chance_within_6_min": 0.29,
+   "likely_late_calls_a_year": 2347,
+   "share_of_city_late_calls": 0.098,
+   "late_calls_per_1000_residents": 71.1
+  },
+  {
+   "area": "Roslindale",
+   "calls_2024": 3882,
+   "population_2020": 29386,
+   "calls_per_1000_residents": 132,
+   "ambulances_based_here": 0,
+   "calls_per_ambulance_based_here": null,
+   "busy_chance_of_first_station": 0.34,
+   "chance_within_8_min": 0.866,
+   "chance_within_6_min": 0.266,
+   "likely_late_calls_a_year": 519,
+   "share_of_city_late_calls": 0.022,
+   "late_calls_per_1000_residents": 17.7
+  },
+  {
+   "area": "West Roxbury",
+   "calls_2024": 3865,
+   "population_2020": 31561,
+   "calls_per_1000_residents": 122,
+   "ambulances_based_here": 3,
+   "calls_per_ambulance_based_here": 1288,
+   "busy_chance_of_first_station": 0.23,
+   "chance_within_8_min": 0.731,
+   "chance_within_6_min": 0.265,
+   "likely_late_calls_a_year": 1042,
+   "share_of_city_late_calls": 0.043,
+   "late_calls_per_1000_residents": 33.0
+  },
+  {
+   "area": "Charlestown",
+   "calls_2024": 2260,
+   "population_2020": 19120,
+   "calls_per_1000_residents": 118,
+   "ambulances_based_here": 1,
+   "calls_per_ambulance_based_here": 2260,
+   "busy_chance_of_first_station": 0.2,
+   "chance_within_8_min": 0.87,
+   "chance_within_6_min": 0.75,
+   "likely_late_calls_a_year": 294,
+   "share_of_city_late_calls": 0.012,
+   "late_calls_per_1000_residents": 15.4
+  }
+ ],
+ "best_spot_for_one_more": {
+  "lat": 42.37998,
+  "lon": -71.02535,
+  "area": "East Boston",
+  "streets": [
+   "Bennington Street",
+   "Neptune Road"
+  ],
+  "late_calls_prevented_a_year": 3630
+ },
+ "assumptions": {
+  "calls": "Boston EMS 2024 clinical incidents by area, spread evenly over each area's street corners",
+  "busy": "citywide average 50%; each station scaled by its calls per ambulance, kept within (0.15, 0.85)",
+  "time": "weekday 5:30 pm, rush-hour traffic measured from MBTA buses",
+  "ambulances": "24 listed on boston.gov; Boston EMS reports peak staffing of 21"
+ }
+}
