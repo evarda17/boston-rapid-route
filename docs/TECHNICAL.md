@@ -31,6 +31,8 @@ To work offline on a small practice map: `RAPIDROUTE_PRACTICE=1 uvicorn rapidrou
 
 For live traffic, add a free key from my.tomtom.com: `export TOMTOM_API_KEY=...`
 
+TomTom is used only live, for the route you ask for. Nothing from TomTom is saved, and no saved results or reports are built from it, because TomTom's terms (sections 11.4 and 11.6.1) don't allow storing results or building derived data. Rush-hour slowdowns in the reports will come from open data instead: MBTA bus arrival and departure times and MassDOT's highway travel-time and incidents feeds.
+
 ## Coverage report
 
 ```bash
