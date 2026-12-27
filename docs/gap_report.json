@@ -163,7 +163,9 @@
    "chance_within_6_min": 0.72,
    "likely_late_calls_a_year": 1687,
    "share_of_city_late_calls": 0.07,
-   "late_calls_per_1000_residents": 12.1
+   "late_calls_per_1000_residents": 12.1,
+   "chance_within_8_min_if_same_busy": 0.954,
+   "likely_late_calls_if_same_busy": 1555
   },
   {
    "area": "Dorchester",
@@ -177,7 +179,9 @@
    "chance_within_6_min": 0.389,
    "likely_late_calls_a_year": 5201,
    "share_of_city_late_calls": 0.217,
-   "late_calls_per_1000_residents": 42.6
+   "late_calls_per_1000_residents": 42.6,
+   "chance_within_8_min_if_same_busy": 0.925,
+   "likely_late_calls_if_same_busy": 2212
   },
   {
    "area": "Roxbury",
@@ -191,7 +195,9 @@
    "chance_within_6_min": 0.664,
    "likely_late_calls_a_year": 1994,
    "share_of_city_late_calls": 0.083,
-   "late_calls_per_1000_residents": 27.4
+   "late_calls_per_1000_residents": 27.4,
+   "chance_within_8_min_if_same_busy": 0.968,
+   "likely_late_calls_if_same_busy": 737
   },
   {
    "area": "East Boston",
@@ -205,7 +211,9 @@
    "chance_within_6_min": 0.095,
    "likely_late_calls_a_year": 7472,
    "share_of_city_late_calls": 0.312,
-   "late_calls_per_1000_residents": 173.5
+   "late_calls_per_1000_residents": 173.5,
+   "chance_within_8_min_if_same_busy": 0.514,
+   "likely_late_calls_if_same_busy": 4734
   },
   {
    "area": "Allston/Brighton",
@@ -219,7 +227,9 @@
    "chance_within_6_min": 0.395,
    "likely_late_calls_a_year": 1852,
    "share_of_city_late_calls": 0.077,
-   "late_calls_per_1000_residents": 24.1
+   "late_calls_per_1000_residents": 24.1,
+   "chance_within_8_min_if_same_busy": 0.653,
+   "likely_late_calls_if_same_busy": 2522
   },
   {
    "area": "Jamaica Plain",
@@ -233,7 +243,9 @@
    "chance_within_6_min": 0.425,
    "likely_late_calls_a_year": 502,
    "share_of_city_late_calls": 0.021,
-   "late_calls_per_1000_residents": 12.2
+   "late_calls_per_1000_residents": 12.2,
+   "chance_within_8_min_if_same_busy": 0.927,
+   "likely_late_calls_if_same_busy": 529
   },
   {
    "area": "South Boston",
@@ -247,7 +259,9 @@
    "chance_within_6_min": 0.526,
    "likely_late_calls_a_year": 756,
    "share_of_city_late_calls": 0.032,
-   "late_calls_per_1000_residents": 17.4
+   "late_calls_per_1000_residents": 17.4,
+   "chance_within_8_min_if_same_busy": 0.932,
+   "likely_late_calls_if_same_busy": 487
   },
   {
    "area": "Mattapan",
@@ -261,7 +275,9 @@
    "chance_within_6_min": 0.579,
    "likely_late_calls_a_year": 318,
    "share_of_city_late_calls": 0.013,
-   "late_calls_per_1000_residents": 13.4
+   "late_calls_per_1000_residents": 13.4,
+   "chance_within_8_min_if_same_busy": 0.925,
+   "likely_late_calls_if_same_busy": 438
   },
   {
    "area": "Hyde Park",
@@ -275,7 +291,9 @@
    "chance_within_6_min": 0.29,
    "likely_late_calls_a_year": 2347,
    "share_of_city_late_calls": 0.098,
-   "late_calls_per_1000_residents": 71.1
+   "late_calls_per_1000_residents": 71.1,
+   "chance_within_8_min_if_same_busy": 0.57,
+   "likely_late_calls_if_same_busy": 2350
   },
   {
    "area": "Roslindale",
@@ -289,7 +307,9 @@
    "chance_within_6_min": 0.266,
    "likely_late_calls_a_year": 519,
    "share_of_city_late_calls": 0.022,
-   "late_calls_per_1000_residents": 17.7
+   "late_calls_per_1000_residents": 17.7,
+   "chance_within_8_min_if_same_busy": 0.8,
+   "likely_late_calls_if_same_busy": 778
   },
   {
    "area": "West Roxbury",
@@ -303,7 +323,9 @@
    "chance_within_6_min": 0.265,
    "likely_late_calls_a_year": 1042,
    "share_of_city_late_calls": 0.043,
-   "late_calls_per_1000_residents": 33.0
+   "late_calls_per_1000_residents": 33.0,
+   "chance_within_8_min_if_same_busy": 0.563,
+   "likely_late_calls_if_same_busy": 1688
   },
   {
    "area": "Charlestown",
@@ -317,7 +339,9 @@
    "chance_within_6_min": 0.75,
    "likely_late_calls_a_year": 294,
    "share_of_city_late_calls": 0.012,
-   "late_calls_per_1000_residents": 15.4
+   "late_calls_per_1000_residents": 15.4,
+   "chance_within_8_min_if_same_busy": 0.748,
+   "likely_late_calls_if_same_busy": 570
   }
  ],
  "best_spot_for_one_more": {
