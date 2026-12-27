@@ -1,0 +1,36 @@
+name: Response gap report
+# Combines the model with Boston EMS's 2024 call counts and 2020 population to show
+# where calls are most likely to wait too long. Neighborhood boundaries are downloaded
+# from the City of Boston (PDDL) at run time and not stored.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Cache Boston street network
+        uses: actions/cache@v4
+        with:
+          path: data/boston_drive.graphml
+          key: boston-drive-graph-v1
+      - name: Download neighborhood boundaries (City of Boston, PDDL)
+        run: |
+          curl -sSL --fail -o data/neighborhoods.geojson \
+            "https://gis.bostonplans.org/hosting/rest/services/Hosted/Neighborhoods_CT20/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+          python -c "import json; g=json.load(open('data/neighborhoods.geojson')); print(len(g['features']), 'areas;', list(g['features'][0]['properties']))"
+      - run: python -m scripts.gap_report
+      - name: Save the gap report
+        run: |
+          git config user.name "report-runner"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/gap_report.json docs/gap_table.md docs/gap_map.png
+          git diff --cached --quiet || git commit -m "Update response gap report"
+          git pull --rebase && git push

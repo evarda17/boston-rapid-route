@@ -27,7 +27,7 @@ from .router import Router
 class ResponseModel:
     call_handling_s: tuple = (45, 75, 150)   # shortest, most likely, longest
     turnout_s: tuple = (30, 60, 120)
-    busy_prob: float = 0.50                  # chance a given ambulance is on another call
+    busy_prob: object = 0.50                 # chance an ambulance is on another call (one value, or one per station)
     draws: int = 600                         # simulated calls
     seed: int = 7
 
@@ -43,23 +43,31 @@ def travel_matrix(router: Router, stations: list[Station]) -> tuple[list, np.nda
     return nodes, T
 
 
-def simulate(T: np.ndarray, units: list[int], model: ResponseModel | None = None) -> np.ndarray:
+def _draws(m: "ResponseModel", n_stations: int, units) -> tuple[np.ndarray, np.ndarray]:
+    """Which stations have a free ambulance in each simulated call, and the handling delay."""
+    rng = np.random.default_rng(m.seed)
+    all_busy = np.asarray(m.busy_prob, dtype=float) ** np.asarray(units, dtype=float)
+    free = rng.random((m.draws, n_stations)) >= all_busy
+    delay = rng.triangular(*m.call_handling_s, m.draws) + rng.triangular(*m.turnout_s, m.draws)
+    return free, delay
+
+
+def simulate(T: np.ndarray, units: list[int], model: ResponseModel | None = None,
+             return_delay: bool = False):
     """Total response seconds, one row per simulated call, one column per intersection.
 
     `units` is the number of ambulances at each station: a station can respond
-    as long as at least one of its ambulances is free. If every ambulance in
-    the city is busy, the call counts as not reached (inf).
+    as long as at least one of its ambulances is free. `model.busy_prob` is one
+    chance for every ambulance, or one per station. If every ambulance in the
+    city is busy, the call counts as not reached (inf).
     """
     m = model or ResponseModel()
-    rng = np.random.default_rng(m.seed)
-    all_busy = m.busy_prob ** np.asarray(units, dtype=float)
-    free = rng.random((m.draws, len(units))) >= all_busy
-    delay = rng.triangular(*m.call_handling_s, m.draws) + rng.triangular(*m.turnout_s, m.draws)
+    free, delay = _draws(m, len(units), units)
     out = np.full((m.draws, T.shape[1]), np.inf, dtype=np.float32)
     for d in range(m.draws):
         if free[d].any():
             out[d] = T[free[d]].min(axis=0) + delay[d]
-    return out
+    return (out, delay) if return_delay else out
 
 
 def best_extra_ambulance(router: Router, totals: np.ndarray, nodes: list, target_s: float,
