@@ -34,13 +34,13 @@ At weekday rush hour, using 8 minutes as the test:
 
 | | Counting drive time only | Counting the whole wait |
 |---|---|---|
-| **Chance of help arriving in time, city average** | 99% | **74%** |
+| **Chance of help arriving in time, city average** | over 99% | **81%** |
 
-- **Drive time alone is misleading.** It suggests almost everyone is covered. Counting the whole wait, only about 1 in 3 street corners can expect help in time at least 9 times out of 10.
-- **The city's own 6-minute goal is much harder.** At rush hour the average chance of meeting it is about 41%.
-- **Rush hour costs a lot.** The average chance is 88% at midday and 74% at rush hour.
+- **Drive time alone is misleading.** It suggests almost everyone is covered. Counting the whole wait, only about half of street corners can expect help in time at least 9 times out of 10.
+- **The city's own 6-minute goal is much harder.** At rush hour the average chance of meeting it is about 50%.
+- **Traffic matters, but less than you might think.** Measured from real MBTA bus trips, busy roads are about 1.25 times slower than at night by midday and about 1.45 times slower at the 4 to 6 pm peak. The average chance is 84% at 1 pm and 81% at 5:30 pm.
 - **The edges of the city are the most exposed.** Hyde Park, East Boston and parts of West Roxbury and Brighton depend on few nearby ambulances, so one busy crew makes a big difference.
-- **Busy ambulances are a big part of the problem.** If every ambulance were free, the rush-hour average would be 92% instead of 74%.
+- **Busy ambulances are a big part of the problem.** If every ambulance were free, the rush-hour average would be 96% instead of 81%. Busy crews cost more than traffic does.
 
 ## What it suggests
 
@@ -52,8 +52,9 @@ It also points to a second option: getting crews back in service sooner could he
 
 These are **model estimates, not official Boston EMS results**.
 
-- The model's typical rush-hour response is about 6.5 minutes, near the 7.3 the city reported for its most urgent calls, but a little optimistic. The two may not start the clock at the same moment, so treat this as a rough check.
-- Rush-hour traffic, call handling and how often ambulances are busy are reasonable assumptions, not measurements. If ambulances were busy 30% of the time instead of 50%, the rush-hour average would be 84%.
+- The model's typical rush-hour response is about 6 minutes, below the 7.3 the city reported for its most urgent calls (2024), so the model is optimistic. The two may not start the clock at the same moment, so treat this as a rough check.
+- Traffic is measured, but from buses. Bus times between stops include time spent picking up passengers, buses run on main roads only, and small side streets are assumed to slow down half as much. Highways will come from MassDOT's travel-time feed.
+- Call handling and how often ambulances are busy are reasonable assumptions, not measurements. If ambulances were busy 30% of the time instead of 50%, the rush-hour average would be 89%.
 - Every street corner counts equally, though some places get far more calls than others.
 - This is a research and portfolio project. It must not be used to dispatch real emergencies.
 
@@ -64,9 +65,10 @@ These are **model estimates, not official Boston EMS results**.
 - [x] Which station can arrive first
 - [x] All 17 Boston ambulance stations
 - [x] Realistic response times and the coverage map
+- [x] Rush-hour traffic measured from MBTA bus trips (Sep to Nov 2026)
 
 **Next**
-- [ ] Measured rush-hour traffic in place of the estimates
+- [ ] Highway travel times from MassDOT
 - [ ] Fire stations, whose crews also respond to medical emergencies
 - [ ] Live crashes and road closures on the map
 - [ ] Results by neighborhood, weighted by where calls really happen
@@ -80,3 +82,7 @@ Built with Python (OSMnx, NetworkX, FastAPI) on OpenStreetMap data, with automat
 © 2026 Eliza Vardanyan. All rights reserved. You're welcome to read this project and link to it. Please don't copy, reuse or republish it without my written permission: see [LICENSE](LICENSE). To ask, message me on [LinkedIn](https://www.linkedin.com/in/eliza-vardanyan).
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Station locations from Boston.gov.
+
+## Data credits
+
+Rush-hour traffic is measured from *MBTA Bus Arrival Departure Times 2026*, published by MassDOT on its open data portal (CC0). Street network from OpenStreetMap contributors (ODbL).
